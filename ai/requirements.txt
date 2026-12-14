@@ -1,0 +1,10 @@
+# Stable Diffusion 1.5 Inference Requirements for Fashion Designer
+# Designed for Kaggle GPU (T4 / P100) or local CUDA environments
+
+torch>=2.0.0
+diffusers>=0.27.0
+transformers>=4.40.0
+accelerate>=0.30.0
+safetensors>=0.4.0
+scipy>=1.11.0
+Pillow>=10.0.0
