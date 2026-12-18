@@ -1,6 +1,6 @@
 # AI Fashion Designer - Stable Diffusion 1.5 Inference Module
 
-This directory contains the standalone Python Generative AI module using real, open-source **Stable Diffusion 1.5** weights (`runwayml/stable-diffusion-v1-5`) and **Hugging Face Diffusers**.
+This directory contains the standalone Python Generative AI module using real, open-source **Stable Diffusion 1.5** weights (`stable-diffusion-v1-5/stable-diffusion-v1-5`) and **Hugging Face Diffusers**.
 
 It operates completely free without any commercial APIs, API keys, or subscriptions, and is optimized for free **Kaggle GPU** environments (NVIDIA T4 / P100).
 
@@ -50,7 +50,7 @@ from IPython.display import display
 # 1. Load Pretrained Stable Diffusion 1.5 in float16
 print("Loading Stable Diffusion 1.5 model weights...")
 pipe = StableDiffusionPipeline.from_pretrained(
-    "runwayml/stable-diffusion-v1-5",
+    "stable-diffusion-v1-5/stable-diffusion-v1-5",
     torch_dtype=torch.float16,
 )
 pipe = pipe.to("cuda")

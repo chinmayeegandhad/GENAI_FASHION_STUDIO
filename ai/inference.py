@@ -26,7 +26,7 @@ DEFAULT_NEGATIVE_PROMPT = (
 )
 
 # Public open-source Hugging Face repository for Stable Diffusion 1.5
-DEFAULT_MODEL_ID = "runwayml/stable-diffusion-v1-5"
+DEFAULT_MODEL_ID = "stable-diffusion-v1-5/stable-diffusion-v1-5"
 
 
 class FashionDiffusionGenerator:

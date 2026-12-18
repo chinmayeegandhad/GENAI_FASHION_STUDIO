@@ -33,6 +33,14 @@ export async function generateDesignPrompt(req, res, next) {
       });
     }
 
+    const options = [category, garmentType, style, fabric, occasion, color];
+    if (outfitDescription.length > 300 || options.some((v) => v !== undefined && (typeof v !== "string" || v.length > 30))) {
+      return res.status(400).json({
+        success: false,
+        error: "Use at most 300 characters for the description and choose options from the lists.",
+      });
+    }
+
     // 2. Process & synthesize the bespoke fashion prompt
     const processedDesign = buildEnhancedFashionPrompt({
       description: outfitDescription,
@@ -50,9 +58,11 @@ export async function generateDesignPrompt(req, res, next) {
     console.log("[Controller] Generating image for prompt:", enhancedPrompt);
     const aiResult = await generateFashionImage({
       prompt: enhancedPrompt,
-      steps: 25,
+      steps: 35,
+      negativePrompt:
+        "collage, grid, split screen, diptych, triptych, multiple people, two people, 2girls, 2boys, crowd, multiple outfits, multiple views, side by side, panels, frames, cropped, cut off head, out of frame, deformed face, bad anatomy, bad hands, extra limbs, blurry, watermark, text",
       width: 512,
-      height: 512,
+      height: 768,
     });
 
     // 4. Return successful generated design

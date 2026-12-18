@@ -26,7 +26,7 @@ export default function Footer({ onCategoryClick, onNavigate }) {
             
             <p className="text-sm text-gray-600 max-w-sm leading-relaxed">
               An intelligent text-to-image fashion atelier empowering designers, students, and fashion 
-              enthusiasts to render bespoke couture concepts using Google Gemini GenAI.
+              enthusiasts to render bespoke couture concepts using Stable Diffusion 1.5.
             </p>
 
             <div className="pt-2 flex items-center gap-3 text-xs text-gray-500">
@@ -71,14 +71,6 @@ export default function Footer({ onCategoryClick, onNavigate }) {
               </li>
               <li>
                 <button 
-                  onClick={() => onNavigate && onNavigate("my-designs")} 
-                  className="hover:text-cinnabar transition-colors"
-                >
-                  My Saved Designs
-                </button>
-              </li>
-              <li>
-                <button 
                   onClick={() => onNavigate && onNavigate("home")} 
                   className="hover:text-cinnabar transition-colors"
                 >
@@ -114,10 +106,10 @@ export default function Footer({ onCategoryClick, onNavigate }) {
             </h4>
             <p className="text-xs text-gray-600 leading-relaxed">
               College GenAI Capstone Project: AI Fashion Designer &ndash; Text to Image. Built with 
-              React, Vite, Tailwind CSS, Node.js, Express, and Google Gemini.
+              React, Vite, Tailwind CSS, Node.js, Express, and Stable Diffusion 1.5.
             </p>
             <div className="pt-2 text-xs text-gray-500 space-y-1">
-              <div>Phase 2: Frontend &amp; Navigation UI</div>
+              <div>BCA V Semester Project</div>
               <div>Light Theme &bull; Warm Cream &bull; Responsive</div>
             </div>
           </div>

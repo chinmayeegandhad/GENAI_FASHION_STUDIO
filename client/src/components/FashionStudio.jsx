@@ -147,7 +147,9 @@ export default function FashionStudio({ onBackToHome }) {
         }),
       });
 
-      const json = await response.json();
+      const json = await response.json().catch(() => {
+        throw new Error("Could not reach the backend. Check that it is running on port 5000.");
+      });
 
       if (!response.ok || !json.success) {
         throw new Error(json.error || `Server responded with status ${response.status}`);
@@ -200,14 +202,13 @@ export default function FashionStudio({ onBackToHome }) {
           <div className="space-y-2">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-peach-light border border-peach text-cinnabar text-xs font-semibold uppercase tracking-wider">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>AI Fashion Atelier &bull; Phase 4 Backend Active</span>
+              <span>AI Fashion Atelier</span>
             </div>
             <h1 className="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-gray-900">
               Create Your Fashion Design
             </h1>
             <p className="text-gray-600 text-sm sm:text-base max-w-2xl leading-relaxed">
-              Customize your silhouette, fabric, style, and color palette. Our Express backend processes 
-              and enhances your inputs into an AI-ready fashion synthesis.
+              Customize your silhouette, fabric, style, and color palette. Your choices are combined into a detailed prompt for Stable Diffusion 1.5.
             </p>
           </div>
 
@@ -239,7 +240,7 @@ export default function FashionStudio({ onBackToHome }) {
                   <span>Outfit Description</span>
                 </label>
                 <span className="text-xs text-gray-500 font-medium">
-                  {prompt.length} characters
+                  {prompt.length}/300 characters
                 </span>
               </div>
 
@@ -247,6 +248,7 @@ export default function FashionStudio({ onBackToHome }) {
                 <textarea
                   id="fashion-prompt-input"
                   rows={4}
+                  maxLength={300}
                   value={prompt}
                   onChange={(e) => {
                     setPrompt(e.target.value);
@@ -282,7 +284,7 @@ export default function FashionStudio({ onBackToHome }) {
                       type="button"
                       onClick={() => {
                         setPrompt((prev) =>
-                          prev ? `${prev}, ${suggestion.toLowerCase()}` : suggestion
+                          (prev ? `${prev}, ${suggestion.toLowerCase()}` : suggestion).slice(0, 300)
                         );
                         if (validationError) setValidationError("");
                         if (apiError) setApiError("");
@@ -589,7 +591,7 @@ export default function FashionStudio({ onBackToHome }) {
               </div>
 
               {/* Attractive Preview Area / Mannequin Illustration */}
-              <div className="relative aspect-[4/5] rounded-2xl bg-warm-white border-2 border-dashed border-peach flex flex-col items-center justify-center p-6 text-center overflow-hidden">
+              <div className="relative aspect-[2/3] rounded-2xl bg-warm-white border-2 border-dashed border-peach flex flex-col items-center justify-center p-6 text-center overflow-hidden">
                 
                 {isLoading ? (
                   /* Loading State during Backend Request */
@@ -608,11 +610,11 @@ export default function FashionStudio({ onBackToHome }) {
                   </div>
                 ) : backendResult?.generatedImage ? (
                   /* REAL GENERATED FASHION DESIGN DISPLAY */
-                  <div className="relative w-full h-full flex flex-col items-center justify-center -m-6 animate-fadeIn">
+                  <div className="absolute inset-0 flex flex-col items-center justify-center animate-fadeIn">
                     <img
                       src={backendResult.generatedImage}
                       alt="Generated fashion couture design"
-                      className="w-full h-full object-cover rounded-2xl shadow-inner"
+                      className="w-full h-full object-contain rounded-2xl"
                     />
                     
                     {/* Top Model Badge */}

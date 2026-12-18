@@ -1,65 +1,22 @@
-# AI Fashion Designer – Text to Image
+# GenAI Fashion Studio
+Text-to-image fashion design: React + Vite + Tailwind, Express, and Flask with Stable Diffusion 1.5.
+No login or database (as in the project report).
 
-A modern GenAI fashion design web application powered by React.js, Tailwind CSS, Express.js, and Google Gemini.
+## Run
+1. In Google Colab or Kaggle (T4 GPU), run `ai/colab_server.py` and copy the `trycloudflare.com` URL it prints.
+2. Backend: `cd server`, `npm install`, copy `.env.example` to `.env`, set `AI_SERVICE_URL`, then `npm run dev` (port 5000).
+3. Frontend: `cd client`, `npm install`, `npm run dev`, then open http://localhost:5173.
 
-## Project Structure
+On Windows, `run-all.bat` starts steps 2 and 3 after installation.
 
-```
-GenAI_Project/
-├── client/                     # Frontend (React + Vite + Tailwind CSS)
-│   ├── public/                 # Static assets
-│   ├── src/
-│   │   ├── assets/             # Fashion assets & icons
-│   │   ├── components/         # Reusable UI components
-│   │   ├── pages/              # Page views
-│   │   ├── App.jsx             # Root React component
-│   │   ├── index.css           # Tailwind CSS directives
-│   │   └── main.jsx            # React entry point
-│   ├── index.html              # HTML template
-│   ├── package.json            # Frontend dependencies
-│   ├── postcss.config.js       # PostCSS configuration
-│   ├── tailwind.config.js      # Tailwind config with custom color palette
-│   └── vite.config.js          # Vite config with backend API proxy
-├── server/                     # Backend (Node.js + Express.js)
-│   ├── controllers/            # Route controllers (designController.js)
-│   ├── middleware/             # Error handling & 404 middleware
-│   ├── routes/                 # API routes (designRoutes.js)
-│   ├── services/               # Prompt enhancement & AI preparation
-│   ├── .env.example            # Environment variables template
-│   ├── package.json            # Backend dependencies
-│   └── server.js               # Express server entry point
-├── .gitignore                  # Git ignore rules
-└── README.md                   # Project documentation
-```
+## Modules
+- `client/src/components`: navigation, hero, categories, gallery, footer, Fashion Studio
+- `server`: validation, prompt enhancement, AI server connection, error handling
+- `ai`: model inference API
 
-## Getting Started
+## API
+- `GET /api/health`: backend status
+- `POST /api/design/generate`: `description` (required, max 300 characters), `category`, `garmentType`, `style`, `fabric`, `occasion`, `color`
+- `GET /api/model/health`: AI server status
 
-### 1. Quick Start (Easiest Method)
-You can launch both the backend and frontend with a single click using the launcher scripts in the root directory:
-- Double-click **`run-all.bat`** (or run `.\run-all.bat` in your terminal) to start both Backend and Frontend.
-- Or run them individually:
-  - **`run-server.bat`** (Backend on `http://localhost:5000`)
-  - **`run-client.bat`** (Frontend on `http://localhost:5173`)
-
-### 2. Manual Terminal Commands
-If running manually in PowerShell, ensure Node.js is active in your terminal session:
-
-**Backend:**
-```powershell
-$env:Path += ";C:\Program Files\nodejs"
-cd E:\GenAI_Project\server
-npm run dev
-```
-
-**Frontend:**
-```powershell
-$env:Path += ";C:\Program Files\nodejs"
-cd E:\GenAI_Project\client
-npm run dev
-```
-
-### 3. Verify
-- Open your browser to `http://localhost:5173`.
-- You will see the AI Fashion Designer welcome screen displaying:
-  - Custom color scheme: **Peach Puff** (`#FFDAB9`) and **Cinnabar** (`#EF3E36`)
-  - Live backend connection status confirming communication with `http://localhost:5000/api/health`.
+There are no accounts or test credentials. The public tunnel is unauthenticated, so do not share its URL.

@@ -76,7 +76,7 @@ export default function Hero({ onStartDesigning, onExploreClick }) {
               </div>
               <div className="flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-cinnabar" />
-                <span>Powered by Google Gemini</span>
+                <span>Powered by Stable Diffusion</span>
               </div>
               <div className="flex items-center gap-2">
                 <Heart className="w-4 h-4 text-cinnabar" />

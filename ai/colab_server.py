@@ -50,7 +50,7 @@ if device == "cuda":
 print("=" * 65 + "\n")
 
 # 3. Load Pretrained Stable Diffusion 1.5
-MODEL_ID = "runwayml/stable-diffusion-v1-5"
+MODEL_ID = "stable-diffusion-v1-5/stable-diffusion-v1-5"
 print(f"[*] Loading model weights from '{MODEL_ID}'...")
 load_start = time.time()
 
@@ -185,7 +185,7 @@ def start_cloudflare_tunnel(port=5000):
 
 
 if __name__ == "__main__":
-    PORT = 5000
+    PORT = 5001
     # Start tunnel in background thread
     threading.Thread(target=start_cloudflare_tunnel, args=(PORT,), daemon=True).start()
     # Start Flask API server

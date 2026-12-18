@@ -1,14 +1,13 @@
 import React, { useState } from "react";
 import { Sparkles, Menu, X, User, Compass, BookmarkCheck, Home, Wand2 } from "lucide-react";
 
-export default function Navbar({ onStartDesigning, onSignInClick, activeTab = "home", setActiveTab }) {
+export default function Navbar({ onStartDesigning, activeTab = "home", setActiveTab }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navItems = [
     { id: "home", label: "Home", icon: Home },
     { id: "studio", label: "Studio", icon: Wand2 },
     { id: "explore", label: "Explore", icon: Compass },
-    { id: "my-designs", label: "My Designs", icon: BookmarkCheck },
   ];
 
   return (
@@ -61,13 +60,6 @@ export default function Navbar({ onStartDesigning, onSignInClick, activeTab = "h
 
           {/* Action Buttons */}
           <div className="hidden md:flex items-center gap-4">
-            <button
-              onClick={onSignInClick}
-              className="flex items-center gap-2 text-sm font-medium text-gray-700 hover:text-cinnabar px-4 py-2 rounded-full transition-colors border border-transparent hover:border-peach"
-            >
-              <User className="w-4 h-4" />
-              <span>Sign In</span>
-            </button>
 
             <button
               onClick={onStartDesigning}
@@ -118,16 +110,6 @@ export default function Navbar({ onStartDesigning, onSignInClick, activeTab = "h
           })}
 
           <div className="pt-4 border-t border-peach/60 flex flex-col gap-2">
-            <button
-              onClick={() => {
-                onSignInClick();
-                setMobileMenuOpen(false);
-              }}
-              className="w-full flex items-center justify-center gap-2 py-2.5 text-sm font-medium text-gray-800 bg-white border border-peach rounded-lg shadow-sm"
-            >
-              <User className="w-4 h-4 text-cinnabar" />
-              <span>Sign In</span>
-            </button>
 
             <button
               onClick={() => {

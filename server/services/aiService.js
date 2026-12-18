@@ -51,7 +51,7 @@ export async function generateFashionImage({
     const data = await response.json();
 
     if (!response.ok || !data.success || !data.image) {
-      throw new Error(data.error || `AI Server returned HTTP ${response.status}`);
+      throw Object.assign(new Error(data.error || `AI Server returned HTTP ${response.status}`), { fromModel: true });
     }
 
     console.log(
@@ -68,7 +68,8 @@ export async function generateFashionImage({
     if (error.name === "AbortError") {
       throw new Error("AI image generation timed out (exceeded 3 minutes). Please try again.");
     }
-    console.error("[AI Service] Connection error:", error.message);
+    console.error("[AI Service] Error:", error.message);
+    if (error.fromModel) throw error;
     throw new Error(
       `Could not reach AI Model Server at ${aiServiceUrl}. ` +
       `Ensure your Colab server is running and the tunnel URL is active.`

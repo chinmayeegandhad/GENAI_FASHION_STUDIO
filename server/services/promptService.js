@@ -20,45 +20,34 @@ export function buildEnhancedFashionPrompt({
 
   // Aesthetic stylistic cues tailored to fashion photography and couture craftsmanship
   const styleKeywords = {
-    Royal: "opulent regal detailing, antique gold zari embroidery, majestic aristocratic silhouette",
-    Modern: "sleek contemporary lines, clean tailored finish, modern fashion week aesthetic",
-    Elegant: "graceful fluid draping, refined subtle embellishments, understated sophistication",
-    Minimalist: "crisp unadorned tailoring, pure monochromatic essence, architectural minimalism",
-    Vintage: "heritage antique motifs, heirloom craftsmanship, nostalgic classic allure",
-    Contemporary: "avant-garde runway styling, experimental cuts, high-fashion statement look",
+    Royal: "regal gold zari detailing",
+    Modern: "sleek tailored silhouette",
+    Elegant: "graceful fluid draping",
+    Minimalist: "crisp clean tailoring",
+    Vintage: "classic heirloom detailing",
+    Contemporary: "bold modern cut",
   };
 
   // Fabric behavior and texture characteristics
   const fabricTextures = {
-    Silk: "lustrous pure silk weave with rich natural sheen",
-    Cotton: "breathable organic cotton with fine artisanal hand-spun texture",
-    Chiffon: "ethereal sheer chiffon with weightless flowing movement",
-    Velvet: "deep plush velvet with tactile depth and dramatic shadows",
-    Georgette: "delicate crinkled georgette with cascading graceful folds",
-    Satin: "ultra-smooth liquid satin with high-gloss reflective highlights",
+    Silk: "lustrous pure silk sheen",
+    Cotton: "crisp organic cotton weave",
+    Chiffon: "weightless flowing sheer chiffon",
+    Velvet: "deep plush velvet texture",
+    Georgette: "delicate cascading georgette folds",
+    Satin: "smooth liquid satin highlights",
   };
 
   const selectedStyleNote = styleKeywords[style] || "bespoke couture styling";
   const selectedFabricNote = fabricTextures[fabric] || `${fabric} fabric`;
 
   // Assembled Enhanced Prompt for generative image diffusion models
+  // Keep single-subject & plain-backdrop cues first so CLIP's ~77-token limit never drops them
   const enhancedPrompt = [
-    `High-fashion editorial runway photography of a bespoke ${colorName} ${fabric} ${garmentType}`,
-    `designed for a ${occasion} event in the ${style} ${category} couture genre.`,
-    `Outfit details: ${cleanDescription}.`,
-    `Crafted with ${selectedFabricNote} and ${selectedStyleNote}.`,
-    `Professional studio lighting, fashion editorial lookbook, 85mm portrait photography, 8k resolution, crisp fabric texture and realistic drape.`
+    `Solo full-length studio photo of one person standing alone on a plain neutral studio backdrop, wearing a ${colorName} ${fabric} ${garmentType}.`,
+    `${cleanDescription}.`,
+    `${style} ${category} ${occasion} outfit, ${selectedStyleNote}, ${selectedFabricNote}, soft studio lighting, head to toe.`,
   ].join(" ");
-
-  // Prepared request payload structure for real Gemini image generation in Phase 5
-  const phase5Config = {
-    model: "imagen-3.0-generate-002",
-    prompt: enhancedPrompt,
-    aspectRatio: "3:4",
-    sampleCount: 1,
-    safetySettings: "block_medium_and_above",
-    personGeneration: "allow_adult",
-  };
 
   return {
     originalDescription: cleanDescription,
@@ -72,7 +61,6 @@ export function buildEnhancedFashionPrompt({
       color: colorName,
     },
     status: "PROMPT_PREPARED",
-    phase5Config,
     timestamp: new Date().toISOString(),
   };
 }
